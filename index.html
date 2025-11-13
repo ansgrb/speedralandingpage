@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>speedRa - Ad-Free Internet Speed Test App</title>
+    <meta
+      name="description"
+      content="speedRa is a beautiful, powerful, and open-source internet speed test application built with Flutter. No ads, just performance."
+    />
+
+    <!-- Google Fonts: Poppins for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-dark: #121212;
+        --surface-dark: #1e1e1e;
+        --primary-accent: #ffffff;
+        --primary-accent-hover: #fffff;
+        --text-primary: #ffffff;
+        --text-secondary: #b3b3b3;
+        --border-color: #2c2c2c;
+        --font-heading: "Poppins", sans-serif;
+        --font-body: "Inter", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        line-height: 1.7;
+        overflow-x: hidden;
+        background-image: radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 255, 255, 0.05),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(255, 255, 255, 0.05),
+            transparent 30%
+          );
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* --- Header & Hero --- */
+      .hero {
+        text-align: center;
+        padding: 7rem 2rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .hero-logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 2rem;
+        background: var(--primary-accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 40px rgba(255, 195, 0, 0.3);
+        animation: pulse 2s infinite;
+      }
+      .hero-logo img {
+        width: 55px;
+        height: auto;
+      }
+
+      .hero h1 {
+        font-family: var(--font-heading);
+        font-size: clamp(3.5rem, 7vw, 5.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        letter-spacing: -2px;
+      }
+
+      .hero .slogan {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: clamp(1rem, 2vw, 1.1rem);
+        color: var(--text-secondary);
+        max-width: 500px;
+        margin: 0 auto 2.5rem;
+      }
+
+      .hero-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 40px;
+        background-color: var(--primary-accent);
+        color: #111;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(255, 195, 0, 0.25);
+      }
+      .hero-button:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 35px rgba(255, 195, 0, 0.35);
+      }
+      .hero-button svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* --- Section Styling --- */
+      .section {
+        padding: 6rem 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .section-title {
+        text-align: center;
+        font-family: var(--font-heading);
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 4rem;
+      }
+
+      /* --- Screenshots Section --- */
+      .screenshots-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        justify-items: center;
+      }
+      .screenshot-group {
+        text-align: center;
+      }
+      .screenshot-group h3 {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+      }
+      .screenshot-pair {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .screenshot-card {
+        background-color: var(--surface-dark);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        width: 180px;
+        flex-shrink: 0;
+      }
+      .screenshot-card:hover {
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      }
+      .screenshot-card img {
+        width: 100%;
+        display: block;
+      }
+
+      /* --- Features & Tech Grid --- */
+      .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      .grid-item {
+        background-color: var(--surface-dark);
+        padding: 2rem;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        transition: background-color 0.3s, transform 0.3s;
+      }
+      .grid-item:hover {
+        background-color: #2a2a2a;
+        transform: translateY(-5px);
+      }
+      .grid-item h3 {
+        font-family: var(--font-heading);
+        font-size: 1.3rem;
+        color: var(--primary-accent);
+        margin-bottom: 0.75rem;
+      }
+      .grid-item p {
+        color: var(--text-secondary);
+        font-size: 1rem;
+      }
+
+      /* --- Footer --- */
+      footer {
+        text-align: center;
+        padding: 4rem 0;
+        color: var(--text-secondary);
+        font-size: 1rem;
+      }
+      footer a {
+        color: var(--primary-accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Animations */
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 40px rgba(255, 195, 0, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 60px rgba(255, 195, 0, 0.5);
+        }
+        100% {
+          box-shadow: 0 0 40px rgba(255, 195, 0, 0.3);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero {
+          padding: 5rem 1rem;
+        }
+        .section {
+          padding: 4rem 0;
+        }
+        .section-title {
+          font-size: 2.2rem;
+        }
+        .screenshot-pair {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-logo">
+        <img src="speedra_app_icon.png" alt="speedRa App Icon" />
+      </div>
+      <h1>speedRa</h1>
+      <p class="slogan">
+        "As the sun god Ra brings light to the world, speedRa illuminates your
+        internet connection."
+      </p>
+      <a
+        href="https://github.com/ansgrb/speedra"
+        class="hero-button"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+          />
+        </svg>
+        View on GitHub
+      </a>
+    </header>
+
+    <main>
+      <!-- Screenshots Section -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Sleek. Fast. Intuitive.</h2>
+          <div class="screenshots-grid">
+            <div class="screenshot-group">
+              <h3>Main Test</h3>
+              <div class="screenshot-pair">
+                <div class="screenshot-card">
+                  <img
+                    src="https://raw.githubusercontent.com/ansgrb/speedra/main/docs/screenshot_test_light.png"
+                    alt="Main Test Light Mode"
+                  />
+                </div>
+                <div class="screenshot-card">
+                  <img
+                    src="https://raw.githubusercontent.com/ansgrb/speedra/main/docs/screenshot_test_dark.png"
+                    alt="Main Test Dark Mode"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="screenshot-group">
+              <h3>Test Results</h3>
+              <div class="screenshot-pair">
+                <div class="screenshot-card">
+                  <img
+                    src="https://raw.githubusercontent.com/ansgrb/speedra/main/docs/screenshot_test_result_light.png"
+                    alt="Test Results Light Mode"
+                  />
+                </div>
+                <div class="screenshot-card">
+                  <img
+                    src="https://raw.githubusercontent.com/ansgrb/speedra/main/docs/screenshot_test_result_dark.png"
+                    alt="Test Results Dark Mode"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="screenshot-group">
+              <h3>History</h3>
+              <div class="screenshot-pair">
+                <div class="screenshot-card">
+                  <img
+                    src="https://raw.githubusercontent.com/ansgrb/speedra/main/docs/screenshot_history_light.png"
+                    alt="History Light Mode"
+                  />
+                </div>
+                <div class="screenshot-card">
+                  <img
+                    src="https://raw.githubusercontent.com/ansgrb/speedra/main/docs/screenshot_history_dark.png"
+                    alt="History Dark Mode"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Features Section -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Core Features</h2>
+          <div class="grid-layout">
+            <div class="grid-item">
+              <h3>Comprehensive Test</h3>
+              <p>Measure download, upload, and ping with a single tap.</p>
+            </div>
+            <div class="grid-item">
+              <h3>Real-time Results</h3>
+              <p>
+                Watch your internet performance unfold with a smooth, intuitive
+                UI.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Detailed History</h3>
+              <p>
+                Keep a record of all previous tests to track performance over
+                time.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Organize & Favorite</h3>
+              <p>
+                Add custom labels (e.g., "Home", "Office") and favorite
+                important tests.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Dark & Light Themes</h3>
+              <p>Seamlessly switch between themes to match your preference.</p>
+            </div>
+            <div class="grid-item">
+              <h3>Offline Support</h3>
+              <p>
+                The app gracefully handles offline states with clear user
+                feedback.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech & Architecture Section -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Built for Performance & Scale</h2>
+          <div class="grid-layout">
+            <div class="grid-item">
+              <h3>Clean Architecture</h3>
+              <p>
+                Separates concerns into independent layers for a scalable and
+                maintainable codebase.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Flutter & Dart</h3>
+              <p>
+                Modern, cross-platform development for a beautiful and
+                consistent experience on any device.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Advanced State Management</h3>
+              <p>
+                Uses `flutter_bloc` and `provider` for predictable and reactive
+                state.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Dependency Injection</h3>
+              <p>
+                Leverages `get_it` as a simple service locator to decouple
+                components.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Functional Error Handling</h3>
+              <p>
+                Employs `dartz` to provide robust and predictable error
+                management.
+              </p>
+            </div>
+            <div class="grid-item">
+              <h3>Local Persistence</h3>
+              <p>
+                Uses `shared_preferences` to efficiently store test history and
+                user settings locally.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>
+          speedRa is a free, open-source project by
+          <a
+            href="https://github.com/ansgrb"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Anas Ghareib</a
+          >.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
